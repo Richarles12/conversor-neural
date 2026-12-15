@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<!--
+  Conversor Neural — versão sanitizada para portfólio
+  Projeto de estudo (PWA de acessibilidade)
+  Código original completo em backup privado.
+-->
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Conversor Neural - App</title>
+    
+    <!-- MANIFESTO PWA EMBUTIDO -->
+    <link rel="manifest" href='data:application/json;base64,ewogICJuYW1lIjogIkNvbnZlcnNvciBOZXVyYWwgLSBBdWRpbyIsCiAgInNob3J0X25hbWUiOiAiQ29udmVyc29yIE5ldXJhbCIsCiAgImRlc2NyaXB0aW9uIjogIlRyYW5zZm9ybWUgdGV4dG8gZW0gw6F1ZGlvIGNvbSB2b3plcyBlIGRvaW5nbyIsCiAgInN0YXJ0X3VybCI6ICIuIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMGEwYWFmIiwKICAidGhlbWVfY29sb3IiOiAiIzAwZjNmZiIsCiAgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJyUzRSUzQ3JlY3Qgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInIHJ4PSc1MCcgZmlsbD0nJTIzMGEwYWFmJy8lM0UlM0NjaXJjbGUgY3g9JzI1NicgY3k9JzI1Nicgcj0nMjAwJyBmaWxsPSdub25lJyBzdHJva2U9JyUyMzAwZjNmZicgc3Ryb2tlLXdpZHRoPScyNCcvJTNFJTNDcGF0aCBkPSdNMzYwIDI0MCBMMjIwIDE1MCBMMjIwIDMzMCBaJyBmaWxsPSclMjMwMGYzZmYnLyUzRSUzQ2NpcmNsZSBjeD0nMjU2JyBjeT0nMjU2JyByPSc3MCcgZmlsbD0nJTIzMDBmM2ZmJy8lM0UlM0NwYXRoIGQ9J00yODAgMjU2IEwyMzAgMjMwIEwyMzAgMjgyIEwyODAgMjU2JyBmaWxsPSclMjMwYTBhYWYnLyUzRSUzQ3BhdGggZD0nTTI1NiA1MCBMMjU2IDkwJyBmaWxsPSdub25lJyBzdHJva2U9JyUyMzAwZjNmZicgc3Ryb2tlLXdpZHRoPScxNicvJTNFJTNDcGF0aCBkPSdNMjU2IDQyMiBMMjU2IDQ2MicgZmlsbD0nbm9uZScgc3Ryb2tlPSclMjMwMGYzZmYnIHN0cm9rZS13aWR0aD0nMTYnLyUzRSUzQ3BhdGggZD0nTTUxIDI1NiBMOTEgMjU2JyBmaWxsPSdub25lJyBzdHJva2U9JyUyMzAwZjNmZicgc3Ryb2tlLXdpZHRoPScxNicvJTNFJTNDcGF0aCBkPSdNMjczIDk1IEwzMDUgMTI3JyBmaWxsPSdub25lJyBzdHJva2U9JyUyMzAwZjNmZicgc3Ryb2tlLXdpZHRoPScxNicvJTNFJTNDcGF0aCBkPSdNMjA3IDM4NSBMMjM5IDQxNycgZmlsbD0nbm9uZScgc3Ryb2tlPSclMjMwMGYzZmYnIHN0cm9rZS13aWR0aD0nMTYnLyUzRSUzQ3BhdGggZD0nTTQyMSAyNTYgTDQ2MSAyNTYnIGZpbGw9J25vbmUnIHN0cm9rZT0nJTIzMDBmM2ZmJyBzdHJva2Utd2lkdGg9JzE2Jy8lM0UlM0NwYXRoIGQ9J00xMDcgMjQxIEw3NSAyNzMnIGZpbGw9J25vbmUnIHN0cm9rZT0nJTIzMDBmM2ZmJyBzdHJva2Utd2lkdGg9JzE2Jy8lM0UlM0NwYXRoIGQ9J00zODUgMjA3IEw0MTcgMjM5JyBmaWxsPSdub25lJyBzdHJva2U9JyUyMzAwZjNmZicgc3Ryb2tlLXdpZHRoPScxNicvJTNFJTNDcGF0aCBkPSdNOTUgMjcwIEwxMjcgMjM4JyBmaWxsPSdub25lJyBzdHJva2U9JyUyMzAwZjNmZicgc3Ryb2tlLXdpZHRoPScxNicvJTNFJTNDdGV4dCB4PScyNTYnIHk9JzQ4MCcgZm9udC1mYW1pbHk9J0FyaWFsJyBmb250LXNpemU9JzUwJyBmaWxsPSclMjNmZmYnIHRleHQtYW5jaG9yPSdtaWRkbGUnPvCfjK08L3RleHQlM0UlM0Mvc3ZnJTNFIiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIgogICAgfQogIF0KfQ==\'>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #00f3ff;
+            --secondary: #7c3aed;
+            --accent: #ff00c8;
+            --text: #ffffff;
+            --text-light: #b0b0ff;
+            --bg: #0a0a1f;
+            --border: rgba(0, 243, 255, 0.3);
+            --shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+            --glow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3);
+            --pix: #32BCAD;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --translate-bg: rgba(0, 243, 255, 0.05);
+        }
+
+        body {
+            font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+            padding-bottom: calc(10px + var(--safe-bottom));
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: radial-gradient(ellipse at 20% 30%, #1a0b2e, #0a0a1f, #030014);
+        }
+        .stars {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            animation: starsAnim 50s linear infinite;
+        }
+        .stars::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                        radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                        radial-gradient(2px 2px at 80px 120px, #fff, transparent),
+                        radial-gradient(2px 2px at 160px 40px, #fff, transparent),
+                        radial-gradient(2px 2px at 200px 180px, #fff, transparent);
+            background-size: 200px 200px;
+            background-repeat: repeat;
+            opacity: 0.5;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+        .grid {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: linear-gradient(rgba(0,243,255,0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0,243,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes starsAnim { to { transform: translateY(-2000px); } }
+        @keyframes twinkle { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+        @keyframes gridMove { to { transform: translateY(50px); } }
+
+        .container {
+            background: rgba(10, 10, 31, 0.92);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+            width: 100%;
+            padding: 16px;
+            padding-bottom: 24px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: slideUp 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 0 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 12px;
+            font-size: 11px;
+            color: var(--text-light);
+        }
+        .status-bar .time { font-weight: 600; color: var(--text); }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo h1 {
+            font-size: 1.4em;
+            font-weight: 700;
+            text-shadow: 0 0 10px var(--primary);
+        }
+        .logo p { font-size: 0.75em; color: var(--text-light); }
+        .header-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .hbtn {
+            padding: 5px 12px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background: rgba(10,10,31,0.8);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.3s;
+        }
+        .hbtn:hover, .hbtn:active {
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+            transform: translateY(-2px);
+        }
+        .donate-btn {
+            background: linear-gradient(135deg, var(--pix), #2A9D8F);
+            border-radius: 30px;
+            padding: 5px 14px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .donate-btn:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(50,188,173,0.5); }
+
+        .install-btn {
+            background: linear-gradient(135deg, #ff6b35, #ff4500);
+            border: none;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            display: none;
+            transition: all 0.3s;
+        }
+        .install-btn.show { display: flex; align-items: center; gap: 4px; }
+        .install-btn:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(255,69,0,0.5); }
+
+        .auth-btns { display: flex; gap: 6px; }
+        .auth-btn {
+            padding: 6px 14px;
+            border: 1px solid var(--border);
+            background: rgba(10,10,31,0.8);
+            color: var(--text);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.3s;
+        }
+        .auth-btn:hover { border-color: var(--primary); box-shadow: var(--glow); }
+        .auth-btn.register {
+            background: linear-gradient(135deg, rgba(0,243,255,0.2), rgba(124,58,237,0.2));
+            border-color: var(--primary);
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(10,10,31,0.8);
+            padding: 4px 12px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+        }
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .user-name { font-size: 12px; font-weight: 600; }
+        .user-plan { font-size: 9px; color: var(--primary); }
+        .logout-btn { background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 14px; }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 10px 0 14px 0;
+            color: var(--text-light);
+            flex-wrap: wrap;
+            font-size: 11px;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 7px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.3s;
+            background: rgba(10,10,31,0.8);
+            color: var(--text);
+        }
+        .btn:hover { border-color: var(--primary); box-shadow: var(--glow); transform: translateY(-2px); }
+        .btn.primary {
+            background: linear-gradient(135deg, rgba(0,243,255,0.3), rgba(124,58,237,0.3));
+            border: 1px solid var(--primary);
+            padding: 12px 20px;
+            font-size: 16px;
+            width: 100%;
+            justify-content: center;
+        }
+        .btn.success { background: rgba(72,187,120,0.3); border-color: #48bb78; color: #48bb78; }
+
+        .search {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .search input {
+            flex: 1;
+            min-width: 120px;
+            padding: 8px 14px;
+            background: rgba(10,10,31,0.6);
+            border: 2px solid var(--border);
+            border-radius: 30px;
+            color: white;
+            font-size: 13px;
+        }
+        .search input:focus { outline: none; border-color: var(--primary); box-shadow: var(--glow); }
+        .search .btn { border-radius: 30px; padding: 7px 14px; font-size: 12px; }
+        .btn.search-local {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: var(--primary);
+            color: white;
+        }
+        .btn.search-online {
+            background: linear-gradient(135deg, #4285f4, #34a853);
+            border-color: #4285f4;
+            color: white;
+        }
+
+        .textarea-wrap {
+            position: relative;
+            margin-bottom: 14px;
+        }
+        textarea {
+            width: 100%;
+            padding: 14px;
+            background: rgba(10,10,31,0.6);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            font-size: 15px;
+            color: var(--text);
+            resize: vertical;
+            min-height: 120px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        textarea:focus { outline: none; border-color: var(--primary); box-shadow: var(--glow); }
+        .char-counter {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 10px;
+            color: var(--text-light);
+            background: rgba(10,10,31,0.9);
+            padding: 2px 8px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+        .highlight-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            padding: 14px;
+            font-size: 15px;
+            line-height: 1.5;
+            color: transparent;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow: hidden;
+            border-radius: 16px;
+        }
+        .highlight-overlay .hl {
+            background: rgba(255,215,0,0.5);
+            border-radius: 2px;
+            color: transparent;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .opt-group { display: flex; flex-direction: column; gap: 4px; }
+        .opt-group label { font-weight: 600; font-size: 13px; }
+        select {
+            padding: 10px 12px;
+            background: rgba(10,10,31,0.8);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--text);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300f3ff' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 14px;
+        }
+
+        .translate-box {
+            background: var(--translate-bg);
+            border: 1px solid var(--primary);
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 14px;
+            display: none;
+        }
+        .translate-box.show { display: block; }
+        .translate-box .label {
+            font-size: 11px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .translate-box .translated-text {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.6;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            padding: 8px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .translate-box .translated-text:empty::before {
+            content: 'Aguardando tradução...';
+            color: var(--text-light);
+            font-style: italic;
+        }
+        .translate-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .translate-actions .btn {
+            font-size: 11px;
+            padding: 5px 12px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+            background: rgba(10,10,31,0.85);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            margin: 14px 0;
+        }
+        .spinner {
+            border: 4px solid rgba(0,243,255,0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 12px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #result {
+            background: rgba(10,10,31,0.85);
+            padding: 16px;
+            border-radius: 20px;
+            margin-top: 16px;
+            border: 1px solid var(--border);
+            display: none;
+        }
+        .audio-wrap {
+            margin: 12px 0;
+            padding: 10px;
+            background: rgba(10,10,31,0.8);
+            border-radius: 40px;
+            border: 1px solid var(--border);
+        }
+        audio { width: 100%; height: 44px; }
+
+        .action-btns {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .notes {
+            margin-top: 16px;
+            padding: 14px;
+            background: rgba(10,10,31,0.85);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+        }
+        .notes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .notes-header h3 { font-size: 1em; color: var(--primary); }
+        .rating {
+            display: flex;
+            gap: 3px;
+            align-items: center;
+        }
+        .rating-star {
+            font-size: 22px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+        }
+        .rating-star:hover, .rating-star.active {
+            color: var(--accent);
+            text-shadow: 0 0 15px var(--accent);
+            transform: scale(1.1);
+        }
+        .rating-text {
+            font-size: 11px;
+            color: var(--text-light);
+            margin-left: 4px;
+        }
+        .note-input {
+            width: 100%;
+            min-height: 60px;
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 13px;
+            resize: vertical;
+            margin-bottom: 10px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .note-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .note-actions .btn {
+            flex: 1;
+            min-width: 100px;
+            justify-content: center;
+            font-size: 11px;
+            padding: 8px 12px;
+        }
+        .btn.save-note {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+        }
+        .btn.save-note-local {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn.save-note-desktop {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border: none;
+            color: white;
+        }
+
+        .notes-history { margin-top: 12px; }
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .note-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px;
+        }
+        .note-card:hover { border-color: var(--primary); box-shadow: var(--glow); }
+        .note-card-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .note-card-rating { color: var(--accent); font-size: 10px; }
+        .note-card-date { color: var(--text-light); font-size: 9px; }
+        .note-card-content { font-size: 11px; margin-bottom: 6px; }
+        .note-card-footer { display: flex; justify-content: flex-end; gap: 4px; }
+        .note-card-footer button { background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 12px; }
+        .delete-note { color: #fc8181 !important; }
+
+        .error {
+            background: rgba(245,101,101,0.2);
+            color: #fc8181;
+            padding: 10px 14px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 10px 0;
+            font-size: 13px;
+            display: none;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.92);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: rgba(10,10,31,0.98);
+            border: 2px solid var(--primary);
+            border-radius: 24px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalPop 0.3s ease;
+        }
+        .modal-content.donation { border-color: var(--pix); }
+        .modal-content.contact { border-color: var(--primary); }
+        .modal-content.share { border-color: var(--accent); }
+        @keyframes modalPop { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        .modal-close:hover { opacity: 1; }
+        .modal h2 { font-size: 1.4em; margin-bottom: 12px; }
+        .modal h2.auth-title { color: var(--primary); }
+        .modal h2.donation-title { color: var(--pix); }
+        .modal h2.share-title { color: var(--accent); }
+
+        .auth-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .auth-tab.active {
+            background: rgba(0,243,255,0.2);
+            border-color: var(--primary);
+            box-shadow: var(--glow);
+        }
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+        .auth-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 6px 0;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .auth-form input:focus { outline: none; border-color: var(--primary); }
+        .auth-form button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .auth-form button:hover { transform: translateY(-2px); box-shadow: var(--glow); }
+
+        .pix-box {
+            background: linear-gradient(135deg, var(--pix), #2A9D8F);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+        .pix-box h4 { color: white; margin-bottom: 8px; }
+        .pix-key {
+            display: flex;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .pix-key input {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 11px;
+            text-align: center;
+            font-family: monospace;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .pix-key button {
+            padding: 10px 16px;
+            background: white;
+            border: none;
+            color: var(--pix);
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .whatsapp-box {
+            margin: 10px 0;
+            padding: 12px;
+            background: rgba(37,211,102,0.2);
+            border: 2px solid #25d366;
+            border-radius: 12px;
+        }
+        .whatsapp-box .number { color: #25d366; font-weight: bold; font-size: 1.1em; }
+
+        .share-btns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 16px 0;
+        }
+        .share-btns button {
+            padding: 10px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .share-btns .wa { background: #25d366; }
+        .share-btns .fb { background: #1877f2; }
+        .share-btns .tw { background: #1da1f2; }
+        .share-btns .tg { background: #0088cc; }
+        .share-btns .li { background: #0a66c2; }
+        .share-btns .cp { background: #6b7280; }
+        .share-link {
+            display: flex;
+            margin-top: 10px;
+        }
+        .share-link input {
+            flex: 1;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--border);
+            border-radius: 12px 0 0 12px;
+            color: white;
+            font-size: 11px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .share-link button {
+            padding: 10px 16px;
+            background: var(--primary);
+            border: none;
+            border-radius: 0 12px 12px 0;
+            color: var(--bg);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 12px 0;
+        }
+        .contact-form input, .contact-form textarea {
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            font-family: inherit;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .contact-form textarea { min-height: 100px; resize: vertical; }
+        .contact-form button {
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 16px;
+            color: var(--text-light);
+            font-size: 10px;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+        .footer-links button {
+            color: var(--text-light);
+            background: none;
+            border: none;
+            font-size: 10px;
+            cursor: pointer;
+        }
+        .footer-links button:hover { color: var(--primary); }
+
+        .toast {
+            position: fixed;
+            top: 60px;
+            right: 16px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            color: white;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+            background: rgba(10,10,31,0.95);
+            font-size: 13px;
+            max-width: 90%;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+        }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .no-select {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 12px; }
+            .header { flex-direction: column; text-align: center; }
+            .options { grid-template-columns: 1fr 1fr; }
+            .action-btns { grid-template-columns: 1fr 1fr; }
+            .share-btns { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .action-btns { grid-template-columns: 1fr; }
+            .toolbar .btn { width: 100%; justify-content: center; }
+            .container { padding: 10px; border-radius: 16px; }
+            .logo h1 { font-size: 1.2em; }
+            .options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg"></div>
+    <div class="stars"></div>
+    <div class="grid"></div>
+
+    <!-- MODAIS -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeAuthModal()">✕</span>
+            <h2 class="auth-title">🔐 Área do Usuário</h2>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Registrar</button>
+            </div>
+            <div id="loginForm" class="auth-form active">
+                <input type="email" id="loginEmail" placeholder="Seu email" required>
+                <input type="password" id="loginPassword" placeholder="Sua senha" required>
+                <button onclick="handleLogin()">Entrar</button>
+                <div id="loginMessage" style="margin-top:10px;font-size:13px;color:#fc8181;"></div>
+            </div>
+            <div id="registerForm" class="auth-form">
+                <input type="text" id="registerName" placeholder="Seu nome" required>
+                <input type="email" id="registerEmail" placeholder="Seu email" required>
+                <input type="password" id="registerPassword" placeholder="Sua senha" required>
+                <input type="password" id="registerConfirmPassword" placeholder="Confirme sua senha" required>
+                <button onclick="handleRegister()">Criar Conta</button>
+                <div id="registerMessage" style="margin-top:10px;font-size:13px;color:#fc8181;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="donationModal" class="modal">
+        <div class="modal-content donation">
+            <span class="modal-close" onclick="closeDonationModal()">✕</span>
+            <h2 class="donation-title">🤝 Apoie o Projeto</h2>
+            <p style="margin-bottom:12px;">Se você gostou, considere fazer uma doação!</p>
+            <div class="pix-box">
+                <h4>💰 Chave PIX</h4>
+                <div class="pix-key">
+                    <input type="text" id="pixKey" value="SUA_CHAVE_PIX_AQUI" readonly>
+                    <button onclick="copyPixKey()">Copiar</button>
+                </div>
+                <p style="color:white;font-size:11px;margin-top:8px;">Copie a chave e faça o PIX no app do seu banco</p>
+            </div>
+            <div class="whatsapp-box">
+                <p>📱 Envie o comprovante para:</p>
+                <p class="number">SEU_NUMERO_AQUI</p>
+                <button class="btn" onclick="sendDonationProof()" style="width:100%;margin-top:6px;justify-content:center;background:#25d366;border-color:#25d366;color:white;">📲 Enviar Comprovante</button>
+            </div>
+            <p style="font-size:12px;color:var(--text-light);text-align:center;">✨ Sua doação ajuda a manter este serviço gratuito!</p>
+        </div>
+    </div>
+
+    <div id="contactModal" class="modal">
+        <div class="modal-content contact">
+            <span class="modal-close" onclick="closeContactModal()">✕</span>
+            <h2 style="color:var(--primary);">📧 Contato</h2>
+            <p style="margin-bottom:12px;">Envie sua mensagem</p>
+            <form class="contact-form" id="contactForm" onsubmit="sendEmail(event)">
+                <input type="text" id="contactName" placeholder="Seu nome" required>
+                <input type="email" id="contactEmail" placeholder="Seu email" required>
+                <input type="text" id="contactSubject" placeholder="Assunto" required>
+                <textarea id="contactMessage" placeholder="Sua mensagem..." required></textarea>
+                <button type="submit">📨 Enviar Mensagem</button>
+            </form>
+            <div style="font-size:12px;color:var(--text-light);text-align:center;">
+                <p>📧 seu-email@exemplo.com</p>
+                <p>⏱️ Responderemos em até 24h</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="shareModal" class="modal">
+        <div class="modal-content share">
+            <span class="modal-close" onclick="closeShareModal()">✕</span>
+            <h2 class="share-title">📤 Compartilhar</h2>
+            <p style="margin-bottom:12px;">Compartilhe esta ferramenta com seus amigos!</p>
+            <div class="share-btns">
+                <button class="wa" onclick="shareOnWhatsApp()">📱 WhatsApp</button>
+                <button class="fb" onclick="shareOnFacebook()">📘 Facebook</button>
+                <button class="tw" onclick="shareOnTwitter()">🐦 Twitter</button>
+                <button class="tg" onclick="shareOnTelegram()">✈️ Telegram</button>
+                <button class="li" onclick="shareOnLinkedIn()">💼 LinkedIn</button>
+                <button class="cp" onclick="copyPageLink()">🔗 Copiar Link</button>
+            </div>
+            <div class="share-link">
+                <input type="text" id="pageLink" value="https://comfy-duckanoo-d0b9ba.netlify.app/" readonly>
+                <button onclick="copyPageLink()">Copiar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRINCIPAL -->
+    <div class="container">
+
+        <div class="status-bar">
+            <span class="time" id="appTime">12:00</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="header">
+            <div class="logo">
+                <h1>🎧 Conversor Neural</h1>
+                <p>Grátis • Apoie com doação</p>
+            </div>
+            <div class="header-btns">
+                <button id="installBtn" class="install-btn">📲 Instalar App</button>
+                <button class="hbtn" onclick="showShareModal()">📤 Compartilhar</button>
+                <button class="hbtn" onclick="showContactModal()">📧 Contato</button>
+                <button class="donate-btn" onclick="showDonationModal()">💖 Apoiar</button>
+                <div id="authSection"></div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <span>⚡ 100% gratuito</span>
+            <span>💖 Apoie com doação</span>
+            <span id="onlineStatus">🟢 Online</span>
+        </div>
+
+        <div class="input-section">
+
+            <div class="toolbar">
+                <button class="btn" id="pasteBtn">📋 Colar</button>
+                <button class="btn" id="copyBtn">📄 Copiar</button>
+                <button class="btn" id="clearBtn">🗑️ Limpar</button>
+                <button class="btn" id="selectAllBtn">🔍 Selecionar</button>
+                <button class="btn" id="exampleBtn">📝 Exemplo</button>
+            </div>
+
+            <div class="search">
+                <input type="text" id="searchInput" placeholder="🔎 Buscar no texto ou na web...">
+                <button class="btn search-local" id="searchLocalBtn">📄 Texto</button>
+                <button class="btn search-online" id="searchOnlineBtn">🌐 Web</button>
+                <button class="btn" id="clearSearchBtn">✕</button>
+            </div>
+
+            <div class="textarea-wrap">
+                <textarea id="textInput" placeholder="Digite ou cole seu texto aqui... (completamente gratuito!)" rows="8"></textarea>
+                <div class="highlight-overlay" id="highlightOverlay"></div>
+                <div class="char-counter"><span id="charCount">0</span> / <span id="maxChars">5000</span></div>
+            </div>
+
+            <!-- CAIXA DE TEXTO TRADUZIDO -->
+            <div class="translate-box" id="translateBox">
+                <div class="label">🌐 Texto Traduzido</div>
+                <div class="translated-text" id="translatedText"></div>
+                <div class="translate-actions">
+                    <button class="btn" onclick="copyTranslatedText()">📄 Copiar tradução</button>
+                    <button class="btn" onclick="useTranslatedText()">⬅️ Usar tradução</button>
+                    <button class="btn" onclick="clearTranslatedText()">🗑️ Limpar</button>
+                </div>
+            </div>
+
+            <div class="options">
+                <div class="opt-group">
+                    <label>🗣️ Voz:</label>
+                    <select id="voiceSelect"><option value="default">🌐 Voz padrão do sistema</option></select>
+                </div>
+                <div class="opt-group">
+                    <label>⚡ Velocidade:</label>
+                    <select id="speedSelect">
+                        <option value="0.5">🐢 Muito Lento</option>
+                        <option value="0.75">🐢 Lento</option>
+                        <option value="1" selected>⚡ Normal</option>
+                        <option value="1.25">🚀 Rápido</option>
+                        <option value="1.5">✨ Muito Rápido</option>
+                    </select>
+                </div>
+                <div class="opt-group">
+                    <label>🌐 Traduzir para:</label>
+                    <select id="translateSelect">
+                        <option value="none">📝 Sem tradução</option>
+                        <option value="pt-br">🇧🇷 Português BR</option>
+                        <option value="en">🇺🇸 Inglês</option>
+                        <option value="es">🇪🇸 Espanhol</option>
+                        <option value="fr">🇫🇷 Francês</option>
+                        <option value="de">🇩🇪 Alemão</option>
+                        <option value="it">🇮🇹 Italiano</option>
+                        <option value="pt">🇵🇹 Português PT</option>
+                        <option value="ja">🇯🇵 Japonês</option>
+                        <option value="zh">🇨🇳 Chinês</option>
+                        <option value="ru">🇷🇺 Russo</option>
+                        <option value="ar">🇸🇦 Árabe</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn primary" id="convertBtn">🔊 Converter para Áudio</button>
+        </div>
+
+        <div class="loading" id="loadingIndicator" style="display:none;">
+            <div class="spinner"></div>
+            <p id="loadingMessage">Processando...</p>
+        </div>
+
+        <div class="error" id="errorMessage"><span>❌</span> <span id="errorText"></span></div>
+
+        <div id="result">
+            <div class="audio-wrap"><audio id="audioPlayer" controls></audio></div>
+
+            <div class="action-btns">
+                <button class="btn success" id="playBtn">▶️ Reproduzir</button>
+                <button class="btn" id="pauseBtn">⏸️ Pausar</button>
+                <button class="btn success" id="downloadBtn">⬇️ WEBM</button>
+                <button class="btn" id="newBtn">🔄 Nova</button>
+            </div>
+
+            <div class="notes">
+                <div class="notes-header">
+                    <h3>📝 Anotações</h3>
+                    <div class="rating">
+                        <span class="rating-star" data-rating="1">☆</span>
+                        <span class="rating-star" data-rating="2">☆</span>
+                        <span class="rating-star" data-rating="3">☆</span>
+                        <span class="rating-star" data-rating="4">☆</span>
+                        <span class="rating-star" data-rating="5">☆</span>
+                        <span class="rating-text" id="ratingText">Clique para avaliar</span>
+                    </div>
+                </div>
+                <textarea id="noteText" class="note-input" placeholder="Escreva suas observações... (opcional)"></textarea>
+                <div class="note-actions">
+                    <button class="btn save-note" onclick="saveNoteWithText()">💾 Salvar nota + texto</button>
+                    <button class="btn save-note-local" onclick="saveNoteLocally()">📥 Salvar local</button>
+                    <button class="btn save-note-desktop" onclick="saveNoteToDesktop()">💾 Área de trabalho</button>
+                    <button class="btn save-note-local" onclick="clearNote()">🗑️ Limpar</button>
+                </div>
+
+                <div class="notes-history">
+                    <h4 style="font-size:0.9em;margin-bottom:8px;">📚 Histórico</h4>
+                    <div class="notes-grid" id="notesGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>⚡ Conversor Neural App | Completamente gratuito ⚡</p>
+            <div class="footer-links">
+                <button onclick="showAuthModal()">Minha Conta</button>
+                <button onclick="showDonationModal()">💖 Apoiar</button>
+                <button onclick="showShareModal()">📤 Compartilhar</button>
+                <button onclick="showContactModal()">📧 Contato</button>
+                <button onclick="location.reload()">🔄 Recarregar</button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================================
+        // CONFIGURAÇÕES (sanitizadas para portfólio)
+        // ============================================================
+        const CONTACT_EMAIL = 'seu-email@exemplo.com';
+        const PIX_KEY = 'SUA_CHAVE_PIX_AQUI';
+        const WHATSAPP_NUMBER = 'SEU_NUMERO_AQUI';
+
+        // ============================================================
+        // STATUS BAR
+        // ============================================================
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const el = document.getElementById('appTime');
+            if (el) el.textContent = h + ':' + m;
+        }
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        // ============================================================
+        // PWA
+        // ============================================================
+        let deferredPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const btn = document.getElementById('installBtn');
+            if (btn) {
+                btn.classList.add('show');
+                btn.onclick = function() {
+                    if (deferredPrompt) {
+                        deferredPrompt.prompt();
+                        deferredPrompt.userChoice.then((choice) => {
+                            if (choice.outcome === 'accepted') {
+                                showToast('✅ App instalado com sucesso!', 'success');
+                            } else {
+                                showToast('❌ Instalação cancelada', 'info');
+                            }
+                            deferredPrompt = null;
+                            btn.classList.remove('show');
+                        });
+                    }
+                };
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            showToast('🎉 App instalado na área de trabalho!', 'success');
+        });
+
+        // ============================================================
+        // COMPARTILHAMENTO
+        // ============================================================
+        function getUrl() { return window.location.href; }
+        function getShareText() { return '🎧 Conversor Neural - Transforme texto em áudio profissional! Grátis!'; }
+
+        window.showShareModal = function() { document.getElementById('shareModal').classList.add('active'); };
+        window.closeShareModal = function() { document.getElementById('shareModal').classList.remove('active'); };
+        window.shareOnWhatsApp = function() { window.open('https://wa.me/?text=' + encodeURIComponent(getShareText() + ' ' + getUrl()), '_blank');
+            showToast('📱 WhatsApp aberto!', 'success'); };
+        window.shareOnFacebook = function() { window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(getUrl()), '_blank', 'width=600,height=400');
+            showToast('📘 Facebook aberto!', 'success'); };
+        window.shareOnTwitter = function() { window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(getShareText()) + '&url=' + encodeURIComponent(getUrl()), '_blank', 'width=600,height=400');
+            showToast('🐦 Twitter aberto!', 'success'); };
+        window.shareOnTelegram = function() { window.open('https://t.me/share/url?url=' + encodeURIComponent(getUrl()) + '&text=' + encodeURIComponent(getShareText()), '_blank');
+            showToast('✈️ Telegram aberto!', 'success'); };
+        window.shareOnLinkedIn = function() { window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(getUrl()), '_blank', 'width=600,height=400');
+            showToast('💼 LinkedIn aberto!', 'success'); };
+        window.copyPageLink = function() { navigator.clipboard.writeText(getUrl()).then(() => showToast('✅ Link copiado!', 'success')); };
+
+        // ============================================================
+        // CONTATO
+        // ============================================================
+        window.showContactModal = function() { document.getElementById('contactModal').classList.add('active'); };
+        window.closeContactModal = function() { document.getElementById('contactModal').classList.remove('active'); };
+        window.sendEmail = function(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const msg = document.getElementById('contactMessage').value;
+            if (!name || !email || !subject || !msg) { showToast('Preencha todos os campos.', 'error'); return; }
+            window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(
+                'Nome: ' + name + '\nEmail: ' + email + '\n\nMensagem:\n' + msg);
+            showToast('📧 Cliente de email aberto!', 'success');
+            document.getElementById('contactForm').reset();
+            closeContactModal();
+        };
+
+        // ============================================================
+        // DOAÇÃO
+        // ============================================================
+        window.showDonationModal = function() { document.getElementById('donationModal').classList.add('active'); };
+        window.closeDonationModal = function() { document.getElementById('donationModal').classList.remove('active'); };
+        window.copyPixKey = function() { navigator.clipboard.writeText(PIX_KEY).then(() => showToast('✅ Chave PIX copiada!', 'success')); };
+        window.sendDonationProof = function() { window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(
+                'Olá! Quero fazer uma doação via PIX para apoiar o Conversor Neural. Chave: ' + PIX_KEY), '_blank');
+            showToast('📱 WhatsApp aberto!', 'success'); };
+
+        // ============================================================
+        // AUTENTICAÇÃO (localStorage — projeto de estudo)
+        // ============================================================
+        let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        let users = JSON.parse(localStorage.getItem('users') || '[]');
+
+        window.showAuthModal = function() { document.getElementById('authModal').classList.add('active'); };
+        window.closeAuthModal = function() { document.getElementById('authModal').classList.remove('active'); };
+
+        window.switchAuthTab = function(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            if (tab === 'login') {
+                document.querySelectorAll('.auth-tab')[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                document.querySelectorAll('.auth-tab')[1].classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+        };
+
+        window.handleLogin = function() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showToast('Bem-vindo, ' + user.name + '!', 'success');
+                closeAuthModal();
+                updateAuthUI();
+                displayNotes();
+            } else {
+                document.getElementById('loginMessage').textContent = '❌ Email ou senha inválidos.';
+            }
+        };
+
+        window.handleRegister = function() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirmPassword').value;
+            if (!name || !email || !password || !confirm) {
+                document.getElementById('registerMessage').textContent = '❌ Todos os campos são obrigatórios.';
+                return;
+            }
+            if (password !== confirm) {
+                document.getElementById('registerMessage').textContent = '❌ As senhas não coincidem.';
+                return;
+            }
+            if (users.some(u => u.email === email)) {
+                document.getElementById('registerMessage').textContent = '❌ Este email já está registrado.';
+                return;
+            }
+            const newUser = { id: Date.now(), name, email, password, plan: 'free', createdAt: new Date().toISOString() };
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            showToast('Bem-vindo, ' + name + '!', 'success');
+            closeAuthModal();
+            updateAuthUI();
+        };
+
+        window.logout = function() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateAuthUI();
+            displayNotes();
+            showToast('Você saiu da sua conta.', 'info');
+        };
+
+        function updateAuthUI() {
+            const section = document.getElementById('authSection');
+            if (!section) return;
+            if (currentUser) {
+                section.innerHTML = '<div class="user-info"><div class="user-avatar">' + currentUser.name.charAt(0).toUpperCase() +
+                    '</div><div><div class="user-name">' + currentUser.name + '</div><div class="user-plan">✨ Gratuito</div></div><button class="logout-btn" onclick="logout()">🚪</button></div>';
+            } else {
+                section.innerHTML =
+                    '<div class="auth-btns"><button class="auth-btn" onclick="showAuthModal()">Entrar</button><button class="auth-btn register" onclick="showAuthModal(); switchAuthTab(\'register\')">Criar Conta</button></div>';
+            }
+        }
+
+        // ============================================================
+        // TRADUÇÃO
+        // ============================================================
+        let lastTranslatedText = '';
+        let lastOriginalText = '';
+        let isTranslating = false;
+
+        const languageNames = {
+            'pt-br': 'Português BR',
+            'en': 'Inglês',
+            'es': 'Espanhol',
+            'fr': 'Francês',
+            'de': 'Alemão',
+            'it': 'Italiano',
+            'pt': 'Português PT',
+            'ja': 'Japonês',
+            'zh': 'Chinês',
+            'ru': 'Russo',
+            'ar': 'Árabe'
+        };
+
+        async function translateText(text, targetLang) {
+            if (targetLang === 'none' || !text) return text;
+            
+            try {
+                const response = await fetch(
+                    `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`
+                );
+                const data = await response.json();
+                if (data && data[0]) {
+                    const translated = data[0].map(item => item[0]).join('');
+                    return translated;
+                }
+                return text;
+            } catch (error) {
+                console.error('Erro na tradução:', error);
+                showToast('⚠️ Erro ao traduzir: ' + error.message, 'error');
+                return text;
+            }
+        }
+
+        function showTranslatedText(text, lang) {
+            const box = document.getElementById('translateBox');
+            const display = document.getElementById('translatedText');
+            if (!box || !display) return;
+            
+            if (text && lang !== 'none') {
+                display.textContent = text;
+                box.classList.add('show');
+                lastTranslatedText = text;
+            } else {
+                box.classList.remove('show');
+                display.textContent = '';
+                lastTranslatedText = '';
+            }
+        }
+
+        window.copyTranslatedText = function() {
+            if (lastTranslatedText) {
+                navigator.clipboard.writeText(lastTranslatedText).then(() => {
+                    showToast('✅ Tradução copiada!', 'success');
+                }).catch(() => {
+                    showToast('📄 Use Ctrl+C para copiar', 'info');
+                });
+            } else {
+                showToast('⚠️ Nenhuma tradução disponível.', 'error');
+            }
+        };
+
+        window.useTranslatedText = function() {
+            if (lastTranslatedText) {
+                const input = document.getElementById('textInput');
+                if (input) {
+                    input.value = lastTranslatedText;
+                    updateCharCount();
+                    showToast('✅ Texto traduzido inserido!', 'success');
+                }
+            } else {
+                showToast('⚠️ Nenhuma tradução disponível.', 'error');
+            }
+        };
+
+        window.clearTranslatedText = function() {
+            showTranslatedText('', 'none');
+            document.getElementById('translateSelect').value = 'none';
+            lastTranslatedText = '';
+            showToast('🗑️ Tradução removida.', 'info');
+        };
+
+        // ============================================================
+        // CONVERSOR DE TEXTO PARA ÁUDIO
+        // ============================================================
+        let voices = [];
+        let audioBlob = null;
+        let audioUrl = null;
+        let isConverting = false;
+        let currentText = '';
+        let notes = JSON.parse(localStorage.getItem('notes') || '[]');
+        let currentRating = 0;
+        let audioContext = null;
+        let isPlaying = false;
+        let sourceNode = null;
+
+        const MAX_CHUNK_SIZE = 3000;
+
+        function loadVoices() {
+            const select = document.getElementById('voiceSelect');
+            if (!select) return;
+            voices = speechSynthesis.getVoices();
+            if (voices.length > 0) {
+                while (select.options.length > 1) select.remove(1);
+                voices.forEach(voice => {
+                    let opt = document.createElement('option');
+                    opt.value = voice.voiceURI;
+                    opt.textContent = voice.name + ' (' + voice.lang + ')' + (voice.localService ? ' 📱' : ' ☁️');
+                    select.appendChild(opt);
+                });
+            }
+        }
+        if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+
+        function updateCharCount() {
+            const input = document.getElementById('textInput');
+            const count = document.getElementById('charCount');
+            if (input && count) count.textContent = input.value.length;
+            currentText = input ? input.value : '';
+        }
+
+        function stopAllMedia() {
+            if (window.speechSynthesis.speaking) window.speechSynthesis.cancel();
+            if (sourceNode) {
+                try { sourceNode.stop(); } catch(e) {}
+                sourceNode = null;
+            }
+            if (audioContext && audioContext.state !== 'closed') {
+                audioContext.close();
+            }
+            isPlaying = false;
+        }
+
+        function downloadAudio() {
+            if (audioBlob) {
+                const url = URL.createObjectURL(audioBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'audio_' + Date.now() + '.webm';
+                link.click();
+                URL.revokeObjectURL(url);
+                showToast('Download iniciado!', 'success');
+            } else {
+                showToast('⚠️ Nenhum áudio disponível para download.', 'error');
+            }
+        }
+
+        function splitTextIntoChunks(text, maxLength) {
+            if (text.length <= maxLength) return [text];
+            const chunks = [];
+            let currentChunk = '';
+            const sentences = text.split(/(?<=[.!?])\s+/);
+            for (const sentence of sentences) {
+                if (currentChunk.length + sentence.length + 1 <= maxLength) {
+                    currentChunk += (currentChunk ? ' ' : '') + sentence;
+                } else {
+                    if (currentChunk) chunks.push(currentChunk);
+                    if (sentence.length > maxLength) {
+                        const words = sentence.split(' ');
+                        let tempChunk = '';
+                        for (const word of words) {
+                            if (tempChunk.length + word.length + 1 <= maxLength) {
+                                tempChunk += (tempChunk ? ' ' : '') + word;
+                            } else {
+                                if (tempChunk) chunks.push(tempChunk);
+                                tempChunk = word;
+                            }
+                        }
+                        if (tempChunk) currentChunk = tempChunk;
+                        else currentChunk = '';
+                    } else {
+                        currentChunk = sentence;
+                    }
+                }
+            }
+            if (currentChunk) chunks.push(currentChunk);
+            return chunks;
+        }
+
+        async function convertTextToAudio() {
+            const input = document.getElementById('textInput');
+            const btn = document.getElementById('convertBtn');
+            const loading = document.getElementById('loadingIndicator');
+            const msg = document.getElementById('loadingMessage');
+            const result = document.getElementById('result');
+            const player = document.getElementById('audioPlayer');
+            const voiceSelect = document.getElementById('voiceSelect');
+            const speedSelect = document.getElementById('speedSelect');
+            const translateSelect = document.getElementById('translateSelect');
+
+            if (!input) return;
+            let originalText = input.value.trim();
+            if (!originalText) { showToast('Digite ou cole algum texto.', 'error'); return; }
+            if (originalText.length > 5000) { showToast('Limite de 5000 caracteres.', 'error'); return; }
+            if (isConverting) { showToast('Conversão em andamento.', 'error'); return; }
+            if (!window.speechSynthesis) { showToast('Seu navegador não suporta síntese de voz.', 'error'); return; }
+
+            stopAllMedia();
+            isConverting = true;
+            if (btn) btn.disabled = true;
+            if (loading) loading.style.display = 'block';
+            if (msg) msg.textContent = '🔄 Processando...';
+
+            try {
+                const targetLang = translateSelect.value;
+                let textToSpeak = originalText;
+                let translatedText = '';
+                
+                if (targetLang !== 'none') {
+                    msg.textContent = `🌐 Traduzindo para ${languageNames[targetLang] || targetLang}...`;
+                    textToSpeak = await translateText(originalText, targetLang);
+                    translatedText = textToSpeak;
+                    showTranslatedText(translatedText, targetLang);
+                    if (textToSpeak !== originalText) {
+                        showToast(`✅ Texto traduzido para ${languageNames[targetLang] || targetLang}!`, 'success');
+                    }
+                } else {
+                    showTranslatedText('', 'none');
+                    textToSpeak = originalText;
+                }
+
+                const chunks = splitTextIntoChunks(textToSpeak, MAX_CHUNK_SIZE);
+                const totalChunks = chunks.length;
+                msg.textContent = `🎵 Gerando áudio (${totalChunks} parte${totalChunks > 1 ? 's' : ''})...`;
+
+                audioContext = new(window.AudioContext || window.webkitAudioContext)();
+                const destination = audioContext.createMediaStreamDestination();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                gainNode.gain.value = 0;
+                oscillator.connect(gainNode);
+                gainNode.connect(destination);
+                const recorder = new MediaRecorder(destination.stream);
+                const chunks_recorded = [];
+                recorder.ondataavailable = (event) => { if (event.data.size > 0) chunks_recorded.push(event.data); };
+
+                const recordingComplete = new Promise((resolve) => {
+                    recorder.onstop = () => {
+                        if (chunks_recorded.length > 0) resolve(new Blob(chunks_recorded, { type: 'audio/webm' }));
+                        else resolve(null);
+                    };
+                });
+
+                recorder.start();
+                oscillator.start();
+
+                let selectedVoice = null;
+                if (voiceSelect && voiceSelect.value && voiceSelect.value !== 'default') {
+                    selectedVoice = voices.find(v => v.voiceURI === voiceSelect.value);
+                }
+                const rate = speedSelect ? parseFloat(speedSelect.value) : 1;
+
+                for (let i = 0; i < chunks.length; i++) {
+                    if (!isConverting) break;
+                    msg.textContent = `🎵 Gerando parte ${i+1} de ${totalChunks}...`;
+                    const chunk = chunks[i];
+                    if (!chunk.trim()) continue;
+                    const utterance = new SpeechSynthesisUtterance(chunk);
+                    if (selectedVoice) utterance.voice = selectedVoice;
+                    utterance.rate = rate;
+                    await new Promise((resolve) => {
+                        utterance.onend = resolve;
+                        utterance.onerror = () => resolve();
+                        window.speechSynthesis.speak(utterance);
+                    });
+                    await new Promise(r => setTimeout(r, 100));
+                }
+
+                await new Promise(r => setTimeout(r, 300));
+                recorder.stop();
+                oscillator.stop();
+                const blob = await recordingComplete;
+
+                if (blob && blob.size > 0) {
+                    audioBlob = blob;
+                    if (audioUrl) URL.revokeObjectURL(audioUrl);
+                    audioUrl = URL.createObjectURL(audioBlob);
+                    if (player) { player.src = audioUrl; player.load(); }
+                    if (result) { result.style.display = 'block'; result.scrollIntoView({ behavior: 'smooth' }); }
+                    showToast(`✅ Áudio gerado com sucesso! (${totalChunks} parte${totalChunks > 1 ? 's' : ''})`, 'success');
+                } else {
+                    showToast('⚠️ Não foi possível gerar o áudio.', 'error');
+                }
+
+                if (audioContext && audioContext.state !== 'closed') audioContext.close();
+                isConverting = false;
+                isPlaying = false;
+                if (btn) btn.disabled = false;
+                if (loading) loading.style.display = 'none';
+
+            } catch (error) {
+                showToast('Erro ao processar: ' + error.message, 'error');
+                isConverting = false;
+                if (btn) btn.disabled = false;
+                if (loading) loading.style.display = 'none';
+                if (audioContext && audioContext.state !== 'closed') audioContext.close();
+            }
+        }
+
+        // ============================================================
+        // AVALIAÇÃO
+        // ============================================================
+        function setRating(rating) {
+            currentRating = rating;
+            const stars = document.querySelectorAll('.rating-star');
+            const text = document.getElementById('ratingText');
+            stars.forEach((s, i) => {
+                if (i < rating) { s.textContent = '★'; s.classList.add('active'); }
+                else { s.textContent = '☆'; s.classList.remove('active'); }
+            });
+            if (rating === 0) {
+                text.textContent = 'Clique para avaliar';
+            } else {
+                const labels = ['', 'Péssimo', 'Ruim', 'Regular', 'Bom', 'Excelente'];
+                text.textContent = rating + ' ★ - ' + labels[rating];
+            }
+        }
+
+        function handleStarClick(rating) {
+            if (currentRating === rating) setRating(0);
+            else {
+                setRating(rating);
+                const note = document.getElementById('noteText');
+                if (note && note.value.trim()) saveRatingOnly();
+            }
+        }
+
+        function saveRatingOnly() {
+            const noteText = document.getElementById('noteText');
+            const text = noteText ? noteText.value.trim() : '';
+            if (currentRating === 0 && !text) { showToast('Digite algo ou dê uma nota.', 'error'); return; }
+            const note = {
+                id: Date.now(),
+                text: text || 'Avaliação apenas',
+                rating: currentRating,
+                date: new Date().toLocaleString(),
+                originalText: currentText || 'Texto não salvo',
+                userId: currentUser?.id || 'guest'
+            };
+            notes.push(note);
+            localStorage.setItem('notes', JSON.stringify(notes));
+            displayNotes();
+            if (noteText) noteText.value = '';
+            showToast('✅ Avaliação ' + currentRating + ' estrelas salva!', 'success');
+            setRating(currentRating);
+        }
+
+        // ============================================================
+        // NOTAS
+        // ============================================================
+        window.saveNoteWithText = function() {
+            const noteText = document.getElementById('noteText');
+            if (!noteText) return;
+            const text = noteText.value.trim();
+            if (!text && currentRating === 0) { showToast('Digite algo ou dê uma nota', 'error'); return; }
+            const note = {
+                id: Date.now(),
+                text: text,
+                rating: currentRating,
+                date: new Date().toLocaleString(),
+                originalText: currentText,
+                userId: currentUser?.id || 'guest'
+            };
+            notes.push(note);
+            localStorage.setItem('notes', JSON.stringify(notes));
+            const content = '=== NOTA DO TEXTO ===\nData: ' + note.date + '\nAvaliação: ' + note.rating + ' estrela(s)\n\nTEXTO:\n' +
+                note.originalText + '\n\nSUA NOTA:\n' + note.text;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'nota_' + Date.now() + '.txt';
+            link.click();
+            URL.revokeObjectURL(url);
+            displayNotes();
+            clearNote();
+            showToast('✅ Nota salva!', 'success');
+        };
+
+        window.saveNoteLocally = function() {
+            const noteText = document.getElementById('noteText');
+            if (!noteText) return;
+            const text = noteText.value.trim();
+            if (!text && currentRating === 0) { showToast('Digite algo ou dê uma nota', 'error'); return; }
+            const note = {
+                id: Date.now(),
+                text: text,
+                rating: currentRating,
+                date: new Date().toLocaleString(),
+                originalText: currentText,
+                userId: currentUser?.id || 'guest'
+            };
+            notes.push(note);
+            localStorage.setItem('notes', JSON.stringify(notes));
+            displayNotes();
+            clearNote();
+            showToast('Nota salva localmente!', 'success');
+        };
+
+        window.saveNoteToDesktop = function() {
+            const noteText = document.getElementById('noteText');
+            if (!noteText) return;
+            const text = noteText.value.trim();
+            if (!text && currentRating === 0) { showToast('Digite algo ou dê uma nota', 'error'); return; }
+            const content = '=== NOTA DO TEXTO ===\nData: ' + new Date().toLocaleString() + '\nAvaliação: ' + currentRating + ' estrela(s)\n\nTEXTO:\n' +
+                currentText + '\n\nSUA NOTA:\n' + text;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'nota_' + Date.now() + '.txt';
+            link.click();
+            URL.revokeObjectURL(url);
+            clearNote();
+            showToast('✅ Nota salva na área de trabalho!', 'success');
+        };
+
+        function displayNotes() {
+            const grid = document.getElementById('notesGrid');
+            if (!grid) return;
+            const userNotes = notes.filter(n => !currentUser || n.userId === currentUser.id || n.userId === 'guest').reverse();
+            if (userNotes.length === 0) {
+                grid.innerHTML = '<p style="color:var(--text-light);text-align:center;font-size:12px;">Nenhuma nota salva</p>';
+                return;
+            }
+            grid.innerHTML = userNotes.map(note =>
+                '<div class="note-card">' +
+                '<div class="note-card-header"><span class="note-card-rating">' + '★'.repeat(note.rating) + '☆'.repeat(5 - note.rating) + '</span><span class="note-card-date">' + note.date + '</span></div>' +
+                '<div class="note-card-content">' + (note.text || '<em>Sem texto</em>') + '</div>' +
+                '<div class="note-card-footer"><button onclick="viewNote(' + note.id + ')">👁️</button><button onclick="deleteNote(' + note.id + ')" class="delete-note">🗑️</button></div>' +
+                '</div>'
+            ).join('');
+        }
+
+        window.viewNote = function(id) {
+            const note = notes.find(n => n.id === id);
+            if (note) alert('Data: ' + note.date + '\nAvaliação: ' + note.rating + ' estrelas\n\nTEXTO:\n' + note.originalText + '\n\nSUA NOTA:\n' + note.text);
+        };
+
+        window.deleteNote = function(id) {
+            if (confirm('Excluir esta nota?')) {
+                notes = notes.filter(n => n.id !== id);
+                localStorage.setItem('notes', JSON.stringify(notes));
+                displayNotes();
+                showToast('Nota excluída!', 'success');
+            }
+        };
+
+        window.clearNote = function() {
+            const noteText = document.getElementById('noteText');
+            if (noteText) noteText.value = '';
+            setRating(0);
+        };
+
+        // ============================================================
+        // PESQUISA
+        // ============================================================
+        function updateHighlightOverlay(text, query) {
+            const overlay = document.getElementById('highlightOverlay');
+            if (!overlay) return;
+            if (!query || !text) { overlay.innerHTML = ''; return; }
+            const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp('(' + escaped + ')', 'gi');
+            overlay.innerHTML = text.replace(regex, '<span class="hl">$1</span>');
+        }
+
+        function searchLocal() {
+            const textarea = document.getElementById('textInput');
+            const search = document.getElementById('searchInput');
+            if (!textarea) return;
+            const text = textarea.value;
+            const query = search.value.trim();
+            if (!text) { showToast('📝 Digite ou cole algum texto primeiro.', 'error'); return; }
+            if (!query) { showToast('🔎 Digite uma palavra para buscar.', 'info');
+                updateHighlightOverlay(text, ''); return; }
+            const regex = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+            const matches = text.match(regex);
+            const count = matches ? matches.length : 0;
+            if (count === 0) {
+                showToast('🔍 Nenhuma ocorrência para "' + query + '".', 'info');
+                updateHighlightOverlay(text, '');
+            } else {
+                showToast('🔍 Encontrado ' + count + ' ocorrência(s).', 'success');
+                updateHighlightOverlay(text, query);
+                textarea.scrollTop = 0;
+            }
+        }
+
+        function searchOnline() {
+            const search = document.getElementById('searchInput');
+            const query = search.value.trim();
+            if (!query) { showToast('🔎 Digite o que deseja pesquisar.', 'info'); return; }
+            window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank');
+            showToast('🌐 Pesquisando "' + query + '" no Google...', 'success');
+        }
+
+        // ============================================================
+        // TOAST
+        // ============================================================
+        function showToast(message, type) {
+            type = type || 'info';
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.style.background = type === 'success' ? 'linear-gradient(135deg,#48bb78,#38a169)' :
+                type === 'error' ? 'linear-gradient(135deg,#f56565,#c53030)' :
+                'linear-gradient(135deg,#4299e1,#3182ce)';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ============================================================
+        // INICIALIZAÇÃO
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            const input = document.getElementById('textInput');
+            const convertBtn = document.getElementById('convertBtn');
+            const pasteBtn = document.getElementById('pasteBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const selectAllBtn = document.getElementById('selectAllBtn');
+            const exampleBtn = document.getElementById('exampleBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const newBtn = document.getElementById('newBtn');
+            const playBtn = document.getElementById('playBtn');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const searchLocalBtn = document.getElementById('searchLocalBtn');
+            const searchOnlineBtn = document.getElementById('searchOnlineBtn');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            const searchInput = document.getElementById('searchInput');
+            const ratingStars = document.querySelectorAll('.rating-star');
+            const player = document.getElementById('audioPlayer');
+            const translateSelect = document.getElementById('translateSelect');
+
+            ratingStars.forEach(star => {
+                star.addEventListener('click', function() { handleStarClick(parseInt(this.dataset.rating)); });
+                star.addEventListener('mouseover', function() {
+                    const r = parseInt(this.dataset.rating);
+                    document.querySelectorAll('.rating-star').forEach((s, i) => {
+                        if (i < r) { s.textContent = '★'; s.style.color = 'var(--accent)'; }
+                        else { s.textContent = '☆'; s.style.color = 'var(--text-light)'; }
+                    });
+                });
+                star.addEventListener('mouseout', function() {
+                    document.querySelectorAll('.rating-star').forEach((s, i) => {
+                        if (i < currentRating) { s.textContent = '★'; s.style.color = 'var(--accent)'; }
+                        else { s.textContent = '☆'; s.style.color = 'var(--text-light)'; }
+                    });
+                });
+            });
+
+            if (input) {
+                input.addEventListener('input', function() {
+                    updateCharCount();
+                    document.getElementById('highlightOverlay').innerHTML = '';
+                });
+                input.addEventListener('scroll', function() {
+                    document.getElementById('highlightOverlay').scrollTop = this.scrollTop;
+                });
+            }
+            updateCharCount();
+
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function() {
+                    if (input) {
+                        navigator.clipboard.writeText(input.value).then(() => showToast('📄 Texto copiado!', 'success'))
+                            .catch(() => { input.select(); document.execCommand('copy'); showToast('📄 Texto copiado!', 'success'); });
+                    }
+                });
+            }
+
+            if (pasteBtn) {
+                pasteBtn.addEventListener('click', async function() {
+                    try {
+                        if (input) {
+                            const text = await navigator.clipboard.readText();
+                            input.value = text;
+                            updateCharCount();
+                            document.getElementById('highlightOverlay').innerHTML = '';
+                            showToast('📋 Texto colado!', 'success');
+                        }
+                    } catch { showToast('Não foi possível colar.', 'error'); }
+                });
+            }
+
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function() {
+                    if (input) input.value = '';
+                    updateCharCount();
+                    document.getElementById('highlightOverlay').innerHTML = '';
+                    if (searchInput) searchInput.value = '';
+                });
+            }
+
+            if (selectAllBtn) selectAllBtn.addEventListener('click', function() { if (input) input.select(); });
+
+            if (exampleBtn) {
+                exampleBtn.addEventListener('click', function() {
+                    if (input) {
+                        input.value = 'Olá! Este é um teste do conversor neural de texto para áudio. Experimente diferentes vozes, velocidades e a tradução! Teste de pesquisa: palavra, palavra, PALAVRA.';
+                        updateCharCount();
+                        document.getElementById('highlightOverlay').innerHTML = '';
+                    }
+                });
+            }
+
+            if (convertBtn) convertBtn.addEventListener('click', convertTextToAudio);
+            if (downloadBtn) downloadBtn.addEventListener('click', downloadAudio);
+
+            if (newBtn) {
+                newBtn.addEventListener('click', function() {
+                    stopAllMedia();
+                    document.getElementById('result').style.display = 'none';
+                    if (player) player.pause();
+                    if (audioUrl) URL.revokeObjectURL(audioUrl);
+                    audioBlob = null;
+                    if (player) player.src = '';
+                    if (input) input.focus();
+                    isConverting = false;
+                    isPlaying = false;
+                    if (convertBtn) convertBtn.disabled = false;
+                    clearNote();
+                });
+            }
+
+            if (playBtn) playBtn.addEventListener('click', function() { if (player) player.play(); });
+            if (pauseBtn) pauseBtn.addEventListener('click', function() { if (player) player.pause(); });
+
+            if (searchLocalBtn) searchLocalBtn.addEventListener('click', searchLocal);
+            if (searchOnlineBtn) searchOnlineBtn.addEventListener('click', searchOnline);
+
+            if (clearSearchBtn) {
+                clearSearchBtn.addEventListener('click', function() {
+                    if (searchInput) searchInput.value = '';
+                    document.getElementById('highlightOverlay').innerHTML = '';
+                    if (input && input.value) showToast('🔍 Destaques removidos.', 'info');
+                });
+            }
+
+            if (searchInput) {
+                searchInput.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (input && input.value.trim()) searchLocal();
+                        else searchOnline();
+                    }
+                });
+            }
+
+            if (translateSelect) {
+                translateSelect.addEventListener('change', function() {
+                    if (this.value !== 'none') showToast(`🌐 Texto será traduzido para ${languageNames[this.value] || this.value}`, 'info');
+                });
+            }
+
+            updateAuthUI();
+            displayNotes();
+
+            const statusEl = document.getElementById('onlineStatus');
+            if (statusEl) {
+                window.addEventListener('online', function() { statusEl.textContent = '🟢 Online'; });
+                window.addEventListener('offline', function() { statusEl.textContent = '🔴 Offline'; });
+            }
+
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); convertTextToAudio(); }
+                if (e.key === 'Escape') {
+                    closeAuthModal(); closeDonationModal(); closeContactModal(); closeShareModal();
+                }
+            });
+
+            window.addEventListener('beforeunload', function() { stopAllMedia(); });
+        });
+    </script>
+</body>
+</html>
